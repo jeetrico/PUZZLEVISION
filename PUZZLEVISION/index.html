@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1016">
+<title>PUZZLEVISION | JEET BANERJEE</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./" aria-label="PuzzleVision home"><span class="logo"><i></i><i></i><i></i><i></i></span><span>PUZZLE<span class="accent">VISION</span><small>DEVELOPED BY JEET BANERJEE</small></span></a>
+  <div class="top-actions"><span class="live-pill" id="camera-status"><i></i> CAMERA OFF</span><button class="icon-btn" id="sound" aria-pressed="true" title="Toggle sound">♫ <span>Sound</span></button><button class="icon-btn" id="fullscreen" title="Toggle fullscreen">⛶ <span>Fullscreen</span></button></div>
+</header>
+<main>
+  <section class="heading"><div><p class="eyebrow">HAND-TRACKING PUZZLE GAME</p><h1>Your photo. <em>Your move.</em></h1><p>Capture a moment, scramble it, and put it back together with a pinch.</p></div><span class="privacy">● &nbsp; On-device processing</span></section>
+  <div class="workspace">
+    <section class="play-panel panel" aria-label="Puzzle game">
+      <div class="panel-head"><div><span class="indicator"></span><b>Interactive arena</b><span id="mode-label" class="muted">Demo image</span></div><span class="fps"><strong id="fps">—</strong> FPS</span></div>
+      <div class="arena" id="arena">
+        <video id="video" autoplay playsinline muted></video>
+        <div class="arena-shade"></div>
+        <div class="corner top-left"></div><div class="corner top-right"></div><div class="corner bottom-left"></div><div class="corner bottom-right"></div>
+        <div class="arena-label"><span id="tracking-dot"></span><span id="tracking-label">MOUSE / TOUCH READY</span></div>
+        <div id="board" role="group" aria-label="Puzzle tiles"></div>
+        <canvas id="tracking" aria-hidden="true"></canvas>
+        <div id="drag-ghost" aria-hidden="true"></div>
+        <div id="moves-left" class="moves-left" hidden></div>
+        <div id="failed" class="victory" hidden><div class="win-card"><div class="win-icon fail">!</div><p class="eyebrow">OUT OF MOVES</p><h2>So close!</h2><p id="fail-summary"></p><button class="primary" id="fail-retry">Try again</button><button id="fail-free">Play without limit</button><button id="fail-new">Play another</button></div></div>
+        <div id="gesture-hud" class="hud" hidden role="status"></div>
+        <div id="shoot-bar" class="shoot-bar" hidden><button class="primary big" id="shoot-go">◎ &nbsp; Capture · 3s timer</button><button class="big" id="shoot-cancel">Cancel</button></div>
+        <div id="start" class="start"><div class="start-card"><p class="eyebrow">JEETRICO INTERACTIVE EXPERIENCE</p><h2>PUZZLE<span class="accent">VISION</span></h2><p class="tag">Your face. Your hands. Your puzzle.</p>
+          <div class="start-actions"><button class="primary big" id="st-random">▶ &nbsp; Play a random puzzle</button><button class="big" id="st-photo">◎ &nbsp; Take my own photo</button><label class="button big upload">↑ &nbsp; Use my own image<input type="file" id="st-upload" accept="image/*"></label></div>
+          <div class="start-mode"><span>MODE</span><button data-mode="swap" class="active">Swap</button><button data-mode="slide">Sliding · 1 empty square</button></div>
+          <div class="start-mode"><span>CHALLENGE</span><button id="st-limit" class="active">Move limit: ON</button></div>
+          <p id="start-msg" class="start-msg"></p><p class="by">Developed by <strong>JEET BANERJEE</strong></p></div></div>
+        <div id="countdown" class="countdown" hidden></div>
+        <div id="victory" class="victory" hidden><div class="win-card"><div class="win-icon">✓</div><p class="eyebrow">MISSION COMPLETE</p><h2>Picture perfect.</h2><p id="win-summary"></p><button class="primary" id="win-cert">Get certificate</button><button id="win-again">Play again</button><button id="win-new">Play another</button><button id="win-photo">New photo</button></div></div>
+        <div id="confetti" aria-hidden="true"></div>
+        <div class="arena-credit">DEVELOPED BY <strong>JEET BANERJEE</strong></div>
+        <div class="arena-footer"><span id="hint-text">PINCH TO GRAB · RELEASE TO SWAP</span><span id="grid-badge">3 × 3</span></div>
+      </div>
+      <div class="progress-area"><div><span>PUZZLE PROGRESS</span><strong id="progress-text">0 / 9</strong></div><div class="progress-track"><div id="progress-bar"></div></div></div>
+      <div class="bottom-controls"><button id="hint-move" class="primary" style="flex-basis:100%">💡 &nbsp; Hint · show the next move</button><button id="menu-btn">⌂ &nbsp; Menu</button><button id="shuffle">↻ &nbsp; Shuffle</button><button id="new-demo">▶ &nbsp; Play another</button><button id="retake">◎ &nbsp; Take another photo</button><button id="hint">◉ &nbsp; Hold reference</button><button id="stop-cam">■ &nbsp; Stop</button></div>
+    </section>
+    <aside class="sidebar">
+      <section class="panel settings"><h2>Photo source</h2><div class="preview"><img id="reference" alt="Original puzzle image"><span>REFERENCE</span></div>
+        <button id="camera" class="primary">◉ &nbsp; Enable camera</button>
+        <button id="capture" disabled>◎ &nbsp; Capture photo · 3s</button>
+        <label class="button upload">↑ &nbsp; Upload an image<input type="file" id="upload" accept="image/*"></label>
+        <p id="status" class="status" role="status" aria-live="polite">Try the demo now, or use your camera to create a personal puzzle.</p>
+      </section>
+      <section class="panel settings"><h2>Game mode</h2><div class="difficulty" style="grid-template-columns:1fr 1fr;margin-bottom:14px"><button data-mode="swap" class="active">Swap<small>Pinch &amp; swap</small></button><button data-mode="slide">Sliding<small>1 empty square</small></button></div><label class="toggle-row">Move-limit challenge <input id="limit-toggle" type="checkbox" checked></label><p class="muted" style="font-size:11px;margin:2px 0 14px">Solve it before your moves run out (9 moves for 3×3 swap). Turn it off to play freely.</p><h2>Difficulty</h2><div class="difficulty" id="difficulty"><button data-n="3" class="active" aria-pressed="true">3×3<small>Easy</small></button><button data-n="4" aria-pressed="false">4×4<small>Medium</small></button><button data-n="5" aria-pressed="false">5×5<small>Hard</small></button><button data-n="6" aria-pressed="false">6×6<small>Expert</small></button></div><div class="separator"></div><h2>Gesture control</h2><label class="toggle-row">Hand tracking <input id="gesture" type="checkbox" checked></label><label class="toggle-row">Piece numbers <input id="numbers" type="checkbox" checked></label><label class="toggle-row">Hand skeleton <input id="skeleton" type="checkbox" checked></label><div class="cursor-head"><span>Cursor colour</span><i id="cursor-preview" aria-hidden="true"></i></div><div class="swatches" id="swatches"><input type="color" id="cursor-color" title="Pick any colour" aria-label="Custom cursor colour"></div><div class="cursor-head"><span>Pinch style</span></div><div class="difficulty" id="pinch-style" style="grid-template-columns:1fr 1fr;margin-bottom:6px"><button data-pinch="touch" class="active">Touch<small>fingertips touch</small></button><button data-pinch="easy">Easy<small>just close fingers</small></button></div><p class="muted" style="font-size:11px;margin:2px 0 12px">Touch = fewer accidental grabs. Easy = triggers before the fingers meet.</p><label class="range-label" for="sensitivity">Pinch sensitivity <output id="sensitivity-value">70</output></label><input type="range" id="sensitivity" min="0" max="100" value="70"></section>
+      <section class="panel settings stats"><h2>Session stats</h2><div class="stats-grid"><div><small>TIME</small><strong id="timer">00:00</strong></div><div><small>MOVES</small><strong id="moves">0</strong></div><div><small>BEST</small><strong id="best">—</strong></div></div></section>
+    </aside>
+  </div>
+  <section class="lower"><section class="panel instructions"><h2>How to play</h2><div class="steps"><div><span>01</span><strong>Capture</strong><p>Enable the camera and capture your photo, or upload an image.</p></div><div><span>02</span><strong>Pinch & move</strong><p>Bring your thumb and index finger together over a tile, then move your hand.</p></div><div><span>03</span><strong>Release</strong><p>Open your fingers over another tile to swap. Mouse and touch work too.</p></div></div></section><section class="panel gallery-panel"><div class="gallery-heading"><h2>Completed puzzles</h2><button id="clear-gallery" class="small">Clear</button></div><div id="gallery" class="gallery"></div><p id="gallery-empty" class="muted">Your completed pictures will appear here.</p></section></section>
+</main>
+<footer><span>Designed & developed by <strong>JEET BANERJEE</strong></span><span>PUZZLEVISION · Personal project</span></footer>
+<dialog id="certificate-dialog"><form method="dialog" id="certificate-form"><div class="dialog-head"><h2>Achievement certificate</h2><button value="cancel" class="small" id="close-cert" aria-label="Close certificate">✕</button></div><p>Enter your name to download a personalised PNG certificate.</p><label for="player-name">Player name</label><input id="player-name" maxlength="60" autocomplete="given-name" placeholder="Your name" required><button type="submit" value="download" class="primary">Download certificate</button></form></dialog>
+<noscript>Enable JavaScript to play PUZZLEVISION.</noscript>
+</body>
+</html>
